@@ -10,7 +10,7 @@ app.use(express.json())
 
 app.use(cors({
     origin: 'http://localhost:4467',
-    methods: ['GET']
+    methods: ['GET', 'POST']
 }))
 
 app.use("/email", emailRoutes)

@@ -1,15 +1,17 @@
-const { MailerSend } = require("mailersend");
+const { MailerSend } = require("mailersend")
 
 const mailerSend = new MailerSend({
     apiKey: process.env.MAILERSEND_API_KEY
 })
 
-async function sentEmail(to, toName, subject, html, text = '') {
+async function sentEmail(to, toName, subject, html, text = ""){
+console.log(process.env.MAILERSEND_FROM_EMAIL)
+
     try {
         const sentEmail = await mailerSend.email.send({
             from: {
                 email: process.env.MAILERSEND_FROM_EMAIL,
-                name: process.env.MAILERSEND_FROM_NAME || "Time de Suporte"
+                name: process.env.MAILERSEND_FROM_NAME || "Time de suporte"
             },
             to: [
                 {
@@ -27,10 +29,10 @@ async function sentEmail(to, toName, subject, html, text = '') {
             data: sentEmail
         }
     } catch (error) {
-        console.error(error.message)
+        console.error(error)
         return {
             success: false,
-            error: error.message
+            error: error?.body?.message || error?.message || "Erro desconhecido"
         }
     }
 }

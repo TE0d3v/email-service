@@ -7,8 +7,9 @@ async function sendEmail(req, res){
         const result = await sentEmail(to, toName, subject, html)
 
         if(!result.success){
-            return res.status(500).send(result.error)
-        }
+    console.error("Erro MailerSend:", result.error)
+    return res.status(500).send(result.error)
+}
 
         return res.send(result.data)
     } catch (error) {
